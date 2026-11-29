@@ -42,7 +42,7 @@ function layout(el) {
     b.style.setProperty('--tag', B.thick * bw + 8 + 'px');
     Object.assign(b.style, { left: x - w / 2 + 'px', top: foot - tall + 'px', width: w + 'px', height: tall + 'px' });
     const img = $('img', b); img.style.height = tall + 'px'; img.style.width = 'auto';
-    b._x = x; b._head = foot - size * 0.72;
+    b._x = x; b._head = foot - size * 0.72; b._size = size;
     if (!b._shadow) { b._shadow = new Image(); b._shadow.className = 'shadow'; b._shadow.alt = ''; b._shadow.src = 'img/perch-shadow.png'; el.insertBefore(b._shadow, b); }
     const sw = size * 0.74, sh = B.thick * bw * 0.86;
     Object.assign(b._shadow.style, { display: '', width: sw + 'px', height: sh + 'px', left: x - sw / 2 + 'px', top: top + (local + B.thick / 2) * bw - sh / 2 + 'px' });
@@ -72,50 +72,55 @@ function burst(perch, x, y, colors, n, reach) {
     d.animate([{ opacity: 1, transform: 'translate(0,0) scale(.4)' }, { opacity: 1, transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r}px) scale(1.2)`, offset: 0.55 }, { opacity: 0, transform: `translate(${Math.cos(a) * r * 1.2}px,${Math.sin(a) * r * 1.2 + 14}px) scale(.2)` }], { duration: 760, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => d.remove();
   }
 }
-function ring(perch, x, y, color) {
+function ring(perch, x, y, color, k = 1) {
   const d = el(perch, 'ring', { left: x - 50 + 'px', top: y - 50 + 'px', background: color });
-  d.animate([{ opacity: 0.55, transform: 'scale(.2)' }, { opacity: 0, transform: 'scale(1.5)' }], { duration: 620, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => d.remove();
+  d.animate([{ opacity: 0.55, transform: `scale(${0.2 * k})` }, { opacity: 0, transform: `scale(${1.5 * k})` }], { duration: 620, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => d.remove();
 }
-function littleHearts(perch, x, y, n) {
+function littleHearts(perch, x, y, n, k = 1) {
   for (let i = 0; i < n; i++) {
-    const s = 16 + (i % 3) * 6, off = (i - (n - 1) / 2) * 20;
+    const s = (16 + (i % 3) * 6) * k, off = (i - (n - 1) / 2) * 20 * k;
     const h = pic(perch, 'img/g-heart.webp', 'fly', { width: s + 'px', height: s + 'px', left: x - s / 2 + 'px', top: y - s / 2 + 'px' });
-    h.animate([{ opacity: 0, transform: 'translate(0,0) scale(.3)' }, { opacity: 1, transform: `translate(${off * 0.6}px,-22px) scale(1.1)`, offset: 0.3 }, { opacity: 0, transform: `translate(${off}px,-78px) scale(.8) rotate(${off}deg)` }], { duration: 1100 + i * 90, delay: i * 70, easing: 'ease-out', fill: 'backwards' }).onfinish = () => h.remove();
+    h.animate([{ opacity: 0, transform: 'translate(0,0) scale(.3)' }, { opacity: 1, transform: `translate(${off * 0.6}px,${-22 * k}px) scale(1.1)`, offset: 0.3 }, { opacity: 0, transform: `translate(${off}px,${-78 * k}px) scale(.8) rotate(${off / k}deg)` }], { duration: 1100 + i * 90, delay: i * 70, easing: 'ease-out', fill: 'backwards' }).onfinish = () => h.remove();
   }
 }
 const PINK = ['#F7A1B5', '#FFD3DC', '#FF6F8E'], GOLD = ['#F6D27A', '#B9A6F0', '#FFE9A8'];
 // arc: a simple hop over. Each move returns where the icon is (relative to its start), its turn and its size at time t.
-const arc = (h) => (t, c) => { const e = ease(t); return [c.dx * e, c.dy * e - h * Math.sin(Math.PI * e)]; };
+const arc = (h) => (t, c) => { const e = ease(t); return [c.dx * e, c.dy * e - Math.min(h * c.k, c.top) * Math.sin(Math.PI * e)]; };
 const MOVES = {
   heart: { n: 3, ms: 1050, gap: 120, trail: PINK, path: (t, c) => arc(90 + c.i * 34)(t, c), size: (t) => 1 + 0.14 * Math.sin(t * Math.PI * 6), turn: (t, c) => Math.sin(t * Math.PI * 2) * 10, land: 'hearts' },
-  kiss: { ms: 1250, trail: PINK, path: (t, c) => { const [x, y] = arc(110)(t, c); return [x + Math.sin(t * Math.PI * 5) * 12, y]; }, size: (t) => 1 + 0.5 * Math.sin(t * Math.PI), turn: (t) => Math.sin(t * Math.PI * 5) * 12, land: 'hearts' },
-  flower: { ms: 1500, trail: PINK, path: (t, c) => { const [x, y] = arc(150)(t, c); return [x + Math.sin(t * Math.PI * 3) * 16, y]; }, size: (t) => 0.8 + 0.6 * Math.sin(t * Math.PI), turn: (t) => ease(t) * 360, land: 'bloom' },
+  kiss: { ms: 1250, trail: PINK, path: (t, c) => { const [x, y] = arc(110)(t, c); return [x + Math.sin(t * Math.PI * 5) * 12 * c.k, y]; }, size: (t) => 1 + 0.5 * Math.sin(t * Math.PI), turn: (t) => Math.sin(t * Math.PI * 5) * 12, land: 'hearts' },
+  flower: { ms: 1500, trail: PINK, path: (t, c) => { const [x, y] = arc(150)(t, c); return [x + Math.sin(t * Math.PI * 3) * 16 * c.k, y]; }, size: (t) => 0.8 + 0.6 * Math.sin(t * Math.PI), turn: (t) => ease(t) * 360, land: 'bloom' },
   wave: { ms: 1100, trail: GOLD, path: arc(96), size: (t) => 1 + 0.25 * Math.sin(t * Math.PI), turn: (t) => Math.sin(t * Math.PI * 7) * 22, land: 'wave' },
   // winds up, then goes like it means it
-  highfive: { ms: 760, trail: GOLD, path: (t, c) => { const back = t < 0.28 ? -Math.sin((t / 0.28) * Math.PI) * 0.08 : 0, go = t < 0.28 ? 0 : Math.pow((t - 0.28) / 0.72, 2.6); return [c.dx * (go + back), c.dy * go - 26 * Math.sin(Math.PI * go)]; }, size: (t) => (t < 0.28 ? 1 + 0.25 * (t / 0.28) : 1.25 + 0.35 * ((t - 0.28) / 0.72)), turn: (t, c) => (t < 0.28 ? -20 * c.dir * (t / 0.28) : -20 * c.dir + 26 * c.dir * ((t - 0.28) / 0.72)), land: 'slap' },
+  highfive: { ms: 760, trail: GOLD, path: (t, c) => { const back = t < 0.28 ? -Math.sin((t / 0.28) * Math.PI) * 0.08 : 0, go = t < 0.28 ? 0 : Math.pow((t - 0.28) / 0.72, 2.6); return [c.dx * (go + back), c.dy * go - 26 * c.k * Math.sin(Math.PI * go)]; }, size: (t) => (t < 0.28 ? 1 + 0.25 * (t / 0.28) : 1.25 + 0.35 * ((t - 0.28) / 0.72)), turn: (t, c) => (t < 0.28 ? -20 * c.dir * (t / 0.28) : -20 * c.dir + 26 * c.dir * ((t - 0.28) / 0.72)), land: 'slap' },
   // tumbles over and bounces twice where it lands
-  luck: { ms: 1500, trail: ['#7BC96F', '#F6D27A', '#B9E4A6'], path: (t, c) => { const f = Math.min(1, t / 0.7), e = ease(f); const bounce = t > 0.7 ? -Math.abs(Math.sin(((t - 0.7) / 0.3) * Math.PI * 2)) * 26 * (1 - (t - 0.7) / 0.3) : 0; return [c.dx * e, c.dy * e - 120 * Math.sin(Math.PI * e) + bounce]; }, size: () => 1.1, turn: (t) => Math.min(1, t / 0.7) * 720, land: 'sparks' },
+  luck: { ms: 1500, trail: ['#7BC96F', '#F6D27A', '#B9E4A6'], path: (t, c) => { const f = Math.min(1, t / 0.7), e = ease(f); const bounce = t > 0.7 ? -Math.abs(Math.sin(((t - 0.7) / 0.3) * Math.PI * 2)) * 26 * c.k * (1 - (t - 0.7) / 0.3) : 0; return [c.dx * e, c.dy * e - Math.min(120 * c.k, c.top) * Math.sin(Math.PI * e) + bounce]; }, size: () => 1.1, turn: (t) => Math.min(1, t / 0.7) * 720, land: 'sparks' },
   // the sun comes up high and warm, then sets on the other bird
   morning: { ms: 1700, trail: ['#FFD86B', '#FFE9A8', '#F6B93B'], path: arc(230), size: (t) => 1 + 0.7 * Math.sin(t * Math.PI), turn: (t) => t * 200, glow: true, land: 'rays' },
   // the paper plane: takes off, loops the loop coming towards you, banks and glides in
   missyou: { ms: 2100, trail: ['#D9CCF7', '#B9A6F0', '#FFD3DC'], plane: true,
     path: (t, c) => {
       const e = t < 0.5 ? 0.5 * Math.pow(t * 2, 1.6) : 1 - 0.5 * Math.pow((1 - t) * 2, 1.9);
-      let x = c.dx * e, y = c.dy * e - 70 * Math.sin(Math.PI * e);
+      let x = c.dx * e, y = c.dy * e - Math.min(70 * c.k, c.top * 0.3) * Math.sin(Math.PI * e);
       if (t > 0.3 && t < 0.72) { const p = ((t - 0.3) / 0.42) * Math.PI * 2, R = c.loop; x -= R * Math.sin(p) * c.dir * 0.9; y -= R * (1 - Math.cos(p)); }
-      return [x, y + (t > 0.9 ? Math.sin(((t - 0.9) / 0.1) * Math.PI) * -8 : 0)];
+      return [x, y + (t > 0.9 ? Math.sin(((t - 0.9) / 0.1) * Math.PI) * -8 * c.k : 0)];
     },
     size: (t) => (t > 0.3 && t < 0.72 ? 1 + 0.75 * Math.sin(((t - 0.3) / 0.42) * Math.PI) : 1), land: 'sparks' },
 };
 function send(perch, from, to, kind, label) {
   if (!from || !to || from.style.display === 'none' || to.style.display === 'none') return;
   const M = MOVES[kind] || { ms: 950, trail: GOLD, path: arc(90), size: () => 1, turn: () => 0, land: 'sparks' };
-  const S = Math.max(36, Math.min(58, perch.clientWidth * 0.062));
-  const dx = to._x - from._x, dy = to._head - from._head, dir = Math.sign(dx) || 1;
+  const big = to._size || 120, k = Math.max(1, Math.min(1.6, big / 118)); // how big these birds are next to a phone's
+  const S = Math.max(36, Math.min(66, big * 0.31));
+  // it leaves from one bird's head and arrives just above the other's, never across its face
+  const aim = to._head - big * 0.2;
+  const dx = to._x - from._x, dy = aim - from._head, dir = Math.sign(dx) || 1;
   from.classList.remove('hop'); void from.offsetWidth; from.classList.add('hop');
   const n = M.n || 1; let landed = 0;
   for (let i = 0; i < n; i++) {
-    const c = { dx, dy, dir, i, loop: Math.min(110, Math.abs(dx) * 0.2 + 46) };
+    // how high it may fly: no further than the clear air above this perch, so it never crosses the words above
+    const top = Math.min(from._head, aim) + Number(perch.dataset.air || 50);
+    const c = { dx, dy, dir, i, k, top, loop: Math.min(110 * k, Math.abs(dx) * 0.2 + 46 * k, top / 2.7) };
     const s = n > 1 ? S * 0.8 : S;
     const fly = pic(perch, `img/g-${kind}.webp`, 'fly', { width: s + 'px', height: s + 'px', left: from._x - s / 2 + 'px', top: from._head - s / 2 + 'px', opacity: 0 });
     if (M.glow) fly.style.filter = 'drop-shadow(0 0 14px rgba(255,205,80,.9))';
@@ -143,14 +148,14 @@ function send(perch, from, to, kind, label) {
     requestAnimationFrame(frame);
   }
   function arrive() {
-    const x = to._x, y = to._head;
+    const x = to._x, y = aim;
     to.classList.remove('hop'); void to.offsetWidth; to.classList.add('hop');
-    if (M.land === 'hearts') { ring(perch, x, y + 20, '#F7A1B5'); littleHearts(perch, x, y - 10, 5); }
-    else if (M.land === 'bloom') { ring(perch, x, y + 20, '#F7A1B5'); burst(perch, x, y, PINK, 10, 60); stay(1.25, [0, 14, -8, 0]); }
+    if (M.land === 'hearts') { ring(perch, x, to._head + 20, '#F7A1B5', k); littleHearts(perch, x, y - 6, 5, k); }
+    else if (M.land === 'bloom') { ring(perch, x, to._head + 20, '#F7A1B5', k); burst(perch, x, y, PINK, 10, 60 * k); stay(1.25, [0, 14, -8, 0]); }
     else if (M.land === 'wave') { stay(1.2, [0, 24, -18, 22, -14, 16, 0]); }
-    else if (M.land === 'slap') { ring(perch, x, y + 10, '#F6D27A'); burst(perch, x + dir * -30, y, GOLD, 12, 70); stay(1.5, [-10 * dir, 6 * dir, 0], 700); }
-    else if (M.land === 'rays') { ring(perch, x, y + 10, '#FFD86B'); burst(perch, x, y - 10, ['#FFD86B', '#FFE9A8'], 14, 84); stay(1.3, [0, 40, 80]); }
-    else { ring(perch, x, y + 16, '#D9CCF7'); burst(perch, x, y, M.trail || GOLD, 9, 56); stay(1.2, [-12, 6, 0], 800); }
+    else if (M.land === 'slap') { ring(perch, x, to._head + 10, '#F6D27A', k); burst(perch, x + dir * -30, y, GOLD, 12, 70 * k); stay(1.5, [-10 * dir, 6 * dir, 0], 700); }
+    else if (M.land === 'rays') { ring(perch, x, to._head + 10, '#FFD86B', k); burst(perch, x, y - 10, ['#FFD86B', '#FFE9A8'], 14, 84 * k); stay(1.3, [0, 40, 80]); }
+    else { ring(perch, x, to._head + 16, '#D9CCF7', k); burst(perch, x, y, M.trail || GOLD, 9, 56 * k); stay(1.2, [-12, 6, 0], 800); }
     if (label) {
       const tag = el(perch, 'fromtag'); tag.textContent = label;
       Object.assign(tag.style, { left: x - tag.offsetWidth / 2 + 'px', top: y - 92 + 'px' });
@@ -159,7 +164,8 @@ function send(perch, from, to, kind, label) {
   }
   // the icon settles beside the bird for a moment (the hand waves, the flower bobs) before it goes
   function stay(scale, turns, ms = 1100) {
-    const s = S * scale, x = to._x - dir * (s * 0.5 + 56), y = to._head - 14;
+    // beside the bird's head, clear of its body however big the bird is drawn
+    const s = S * scale, x = to._x - dir * (big * 0.5 + s * 0.3), y = to._head - big * 0.16;
     const k = pic(perch, `img/g-${kind}.webp`, 'fly', { width: s + 'px', height: s + 'px', left: x - s / 2 + 'px', top: y - s / 2 + 'px' });
     const frames = [{ opacity: 0, transform: `scale(.3) rotate(${turns[0]}deg)` }, ...turns.map((r, i) => ({ opacity: 1, transform: `scale(1) rotate(${r}deg)`, offset: 0.14 + (0.66 * i) / Math.max(1, turns.length - 1) })), { opacity: 0, transform: `scale(.6) rotate(${turns[turns.length - 1]}deg) translateY(-10px)` }];
     k.animate(frames, { duration: ms, easing: 'cubic-bezier(.3,.8,.3,1)' }).onfinish = () => k.remove();
