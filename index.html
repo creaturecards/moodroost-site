@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mood Roost: a daily check-in for your family</title>
+<meta name="description" content="Mood Roost is a family check-in app. Everyone gets a bird, taps how they feel, and the whole family can see at a glance. A small daily habit for your family's mental health.">
+<meta property="og:title" content="Mood Roost: a daily check-in for your family">
+<meta property="og:description" content="Everyone gets a bird. Tap how you feel, and your family can see at a glance.">
+<meta property="og:image" content="https://moodroost.com/img/share.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/icon.png" alt="">Mood Roost</a>
+    <nav class="links">
+      <a href="#how">How it works</a>
+      <a href="#hello">Say hello</a>
+      <a href="#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+      <a class="pill primary small" href="#pricing">Free for 7 days</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow reveal">The family check-in app</span>
+    <h1 class="reveal" style="--d:80ms">See how your family is feeling, <em>wherever they are.</em></h1>
+    <p class="lead reveal" style="--d:160ms">Pick a bird, create a roost, and check in on your family's wellbeing every day.</p>
+    <div class="cta reveal" style="--d:240ms">
+      <a class="pill primary" href="mailto:support@moodroost.com?subject=Tell%20me%20when%20Mood%20Roost%20is%20out">Tell me when it's out</a>
+      <a class="pill quiet" href="#how">See how it works</a>
+    </div>
+    <p class="soon reveal" style="--d:300ms">Coming soon to iPhone.</p>
+  </div>
+  <div class="perch" id="hero-perch" data-branch="a" data-size="190" data-size-m="112" aria-hidden="true" style="margin-top:clamp(20px,4vw,50px)">
+    <div class="bird" data-x=".14" data-xm=".2"><div class="body"><img src="img/cardinal-joyful.webp" alt=""></div><span class="tag">Mom</span></div>
+    <div class="bird" data-x=".32" data-xm="off"><div class="body"><img src="img/owl-calm.webp" alt=""></div><span class="tag">Grandpa</span></div>
+    <div class="bird" data-x=".5" data-xm=".5"><div class="body"><img src="img/chickadee-silly.webp" alt=""></div><span class="tag">June</span></div>
+    <div class="bird flip" data-x=".68" data-xm=".8"><div class="body"><img src="img/bluejay-proud.webp" alt=""></div><span class="tag">Dad</span></div>
+    <div class="bird flip" data-x=".86" data-xm="off"><div class="body"><img src="img/robin-hopeful.webp" alt=""></div><span class="tag">Nana</span></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="picker">
+      <div class="reveal">
+        <span class="eyebrow">Ten seconds a day</span>
+        <h2>Pick a mood. Share some love.</h2>
+        <p class="lead" style="margin-top:16px">In our ever-busy world, all of us are guilty of forgetting to connect. Mood Roost is for families who need a little nudge.</p>
+        <div class="chips" role="group" aria-label="Pick a mood">
+          <button class="chip" data-m="joyful" aria-pressed="false">Joyful</button>
+          <button class="chip" data-m="excited" aria-pressed="false">Excited</button>
+          <button class="chip" data-m="proud" aria-pressed="false">Proud</button>
+          <button class="chip" data-m="grateful" aria-pressed="true">Grateful</button>
+          <button class="chip" data-m="hopeful" aria-pressed="false">Hopeful</button>
+          <button class="chip" data-m="silly" aria-pressed="false">Silly</button>
+          <button class="chip" data-m="calm" aria-pressed="false">Calm</button>
+          <button class="chip" data-m="okay" aria-pressed="false">Okay</button>
+          <button class="chip" data-m="tired" aria-pressed="false">Tired</button>
+          <button class="chip" data-m="sad" aria-pressed="false">Sad</button>
+          <button class="chip" data-m="worried" aria-pressed="false">Worried</button>
+          <button class="chip" data-m="overwhelmed" aria-pressed="false">Overwhelmed</button>
+        </div>
+        <p style="color:var(--soft);font-size:16px;margin-top:16px">Nineteen moods in the app, from joyful to "please nobody talk to me".</p>
+      </div>
+      <div class="stage reveal" style="--d:120ms">
+        <div class="big">
+          <img data-m="joyful" src="img/pick-joyful.webp" alt="">
+          <img data-m="excited" src="img/pick-excited.webp" alt="">
+          <img data-m="proud" src="img/pick-proud.webp" alt="">
+          <img data-m="grateful" class="on" src="img/pick-grateful.webp" alt="A chickadee looking grateful">
+          <img data-m="hopeful" src="img/pick-hopeful.webp" alt="">
+          <img data-m="silly" src="img/pick-silly.webp" alt="">
+          <img data-m="calm" src="img/pick-calm.webp" alt="">
+          <img data-m="okay" src="img/pick-okay.webp" alt="">
+          <img data-m="tired" src="img/pick-tired.webp" alt="">
+          <img data-m="sad" src="img/pick-sad.webp" alt="">
+          <img data-m="worried" src="img/pick-worried.webp" alt="">
+          <img data-m="overwhelmed" src="img/pick-overwhelmed.webp" alt="">
+        </div>
+        <div class="feel" aria-live="polite">Grateful</div>
+        <div class="who">June, just now</div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div><h3>Start a roost</h3><p>Name it after your family and text everyone the invite code. Fast and simple.</p></div>
+      <div class="step reveal" style="--d:100ms"><div class="n">2</div><h3>Everybody picks a bird</h3><p>Seven birds, four feather colours each. Yes, Grandpa can be the owl.</p></div>
+      <div class="step reveal" style="--d:200ms"><div class="n">3</div><h3>Check in when you can</h3><p>Your bird changes to match your mood. You can also share little life updates.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="hello" id="hello">
+  <div class="wrap center">
+    <span class="eyebrow reveal">No reply needed</span>
+    <h2 class="reveal" style="--d:80ms">Send a little hello.</h2>
+    <p class="lead reveal" style="--d:160ms;margin-top:16px">See that someone's having a day? Tap their bird and send a heart, a wave or a good luck clover. They'll get a subtle push notification, and see it when they check in.</p>
+  </div>
+  <div class="perch" id="hello-perch" data-branch="b" data-size="170" data-size-m="118" data-shift=".06" aria-hidden="true" style="margin-top:70px">
+    <div class="bird" data-x=".36" data-xm=".28"><div class="body"><img src="img/robin-joyful.webp" alt=""></div><span class="tag">Sam</span></div>
+    <div class="bird flip" data-x=".64" data-xm=".72"><div class="body"><img src="img/bluejay-lonely.webp" alt=""></div><span class="tag">Nana</span></div>
+  </div>
+  <div class="wrap">
+    <div class="gbtns reveal">
+      <button class="gbtn" data-g="heart"><img src="img/g-heart.webp" alt="">Heart</button>
+      <button class="gbtn" data-g="wave"><img src="img/g-wave.webp" alt="">Wave</button>
+      <button class="gbtn" data-g="highfive"><img src="img/g-highfive.webp" alt="">High five</button>
+      <button class="gbtn" data-g="flower"><img src="img/g-flower.webp" alt="">Flower</button>
+      <button class="gbtn" data-g="kiss"><img src="img/g-kiss.webp" alt="">Kiss</button>
+      <button class="gbtn" data-g="luck"><img src="img/g-luck.webp" alt="">Good luck</button>
+      <button class="gbtn" data-g="morning"><img src="img/g-morning.webp" alt="">Good morning</button>
+      <button class="gbtn" data-g="missyou"><img src="img/g-missyou.webp" alt="">Miss you</button>
+      <button class="gbtn mega" data-g="mega"><img src="img/g-mega.webp" alt="">Mega hug</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap center">
+    <span class="eyebrow reveal">A look inside</span>
+    <h2 class="reveal" style="--d:80ms">Clean, easy and a little bit silly.</h2>
+    <p class="lead reveal" style="--d:160ms;margin-top:16px">Your "roost" is like your family room, even if you can't all be together.</p>
+    <div class="phones">
+      <figure class="phone reveal" style="margin:0"><img src="img/screen-mood.webp" alt="The mood screen: a bird and a grid of moods to choose from" loading="lazy"><figcaption>How are you feeling?</figcaption></figure>
+      <figure class="phone reveal" style="margin:0;--d:120ms"><img src="img/screen-room.webp" alt="The family roost: five birds on two branches, each showing a mood" loading="lazy"><figcaption>Your family's roost</figcaption></figure>
+      <figure class="phone reveal" style="margin:0;--d:240ms"><img src="img/screen-card.webp" alt="A family member's card with things to send" loading="lazy"><figcaption>Say hello</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="days" id="days">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow reveal">Some days are special</span>
+      <h2 class="reveal" style="--d:80ms">The roost knows what day it is.</h2>
+      <p class="lead reveal" style="--d:160ms;margin-top:16px">Someone's birthday? Valentine's Day? Your roost background will celebrate!</p>
+    </div>
+    <div class="daychips reveal" role="group" aria-label="Pick a day">
+      <button class="daychip" data-day="valentines" aria-pressed="true">Valentine's Day</button>
+      <button class="daychip" data-day="christmas" aria-pressed="false">Christmas</button>
+      <button class="daychip" data-day="birthday" aria-pressed="false">A birthday</button>
+      <button class="daychip" data-day="snow" aria-pressed="false">Snow day</button>
+      <button class="daychip" data-day="newyear" aria-pressed="false">New Year's</button>
+      <button class="daychip" data-day="july4" aria-pressed="false">Fourth of July</button>
+      <button class="daychip" data-day="thanksgiving" aria-pressed="false">Thanksgiving</button>
+    </div>
+    <div class="scene reveal">
+      <div class="fx"></div>
+      <div class="perch" data-branch="b" data-size="176" data-size-m="104" data-shift="-.08" aria-hidden="true">
+        <div class="bird" data-x=".24" data-xm=".2"><div class="body"><img src="img/cardinal-joyful.webp" alt=""></div><span class="tag">Mom</span></div>
+        <div class="bird" data-x=".5" data-xm=".5"><div class="body"><img src="img/owl-okay.webp" alt=""></div><span class="tag">Grandpa</span></div>
+        <div class="bird flip" data-x=".76" data-xm=".8"><div class="body"><img src="img/bluejay-joyful.webp" alt=""></div><span class="tag">Dad</span></div>
+      </div>
+    </div>
+    <p class="daynote" aria-live="polite"></p>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow reveal">The little things</span>
+      <h2 class="reveal" style="--d:80ms">Small touches that make it yours.</h2>
+    </div>
+    <div class="grid4">
+      <div class="tile reveal">
+        <h3>Your family on your home screen</h3>
+        <p>Add the widget and see everyone's birds every time you pick up your phone. No need to open the app.</p>
+      </div>
+      <div class="tile reveal" style="--d:100ms">
+        <h3>One gentle nudge a day</h3>
+        <p>Pick a time, and make checking in with your family an easy habit.</p>
+      </div>
+      <div class="tile reveal" style="--d:200ms">
+        <h3>Quiet on purpose</h3>
+        <p>No feed, no likes, no ads and no streaks to feel bad about. Just your family, and only your family can see it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <blockquote class="reveal">For the people you'd text <span>"you okay?"</span> if you remembered to.</blockquote>
+    <p class="lead reveal" style="--d:120ms">Busy weeks happen. Mood Roost makes it easy to notice the teenager who's had a rough day, the grandparent who's feeling lonely, the partner running on empty. In a world of apps that steal your attention, this one reminds you to give it back to the people who matter.</p>
+    <p class="note reveal" style="--d:200ms">Mood Roost is a small daily habit for your family's mental health. It isn't therapy, and it isn't for emergencies.</p>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:20px">
+  <div class="wrap center">
+    <span class="eyebrow reveal">Pricing</span>
+    <h2 class="reveal" style="--d:80ms">One person pays. The whole family's in.</h2>
+    <p class="lead reveal" style="--d:160ms;margin-top:16px">Start a roost free for 7 days. No card needed to try it.</p>
+    <div class="plans">
+      <div class="plan best reveal" style="text-align:left"><span class="tagline">Best value</span><h3>Yearly</h3><div class="price">$24.99 <small>a year</small></div><p>About $2 a month for the whole family.</p></div>
+      <div class="plan reveal" style="text-align:left;--d:100ms"><h3>Monthly</h3><div class="price">$2.99 <small>a month</small></div><p>Cancel any time from your iPhone's settings.</p></div>
+    </div>
+    <ul class="perks reveal">
+      <li>Everyone you invite joins free, always.</li>
+      <li>Up to 10 birds in a roost.</li>
+      <li>If the subscription ever ends, your roost just goes to sleep. Nothing is lost, and anyone in the family can wake it.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <h2 class="center reveal">Good questions</h2>
+    <div class="faq reveal">
+      <details><summary>Who can see my mood?</summary><p>Only the people in your roost. There are no public profiles, no followers and nothing to search for. You join a roost with an invite code from someone in it.</p></details>
+      <details><summary>Does everyone in my family have to pay?</summary><p>No. One person starts the roost and pays for it. Everyone they invite uses Mood Roost free.</p></details>
+      <details><summary>What if I don't feel like sharing today?</summary><p>Then don't. There are no streaks and nobody is keeping score. Check in when it feels right.</p></details>
+      <details><summary>Is it on Android?</summary><p>iPhone comes first. Android is on our list.</p></details>
+      <details><summary>How old do you need to be?</summary><p>Mood Roost is for ages 13 and up.</p></details>
+      <details><summary>How do I delete my account?</summary><p>In the app, open Settings and tap "Delete my account". Your bird and your account are removed. More in our <a href="privacy.html" style="color:var(--lilac-deep)">privacy policy</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2 class="reveal">Your roost is waiting.</h2>
+    <p class="lead reveal" style="--d:100ms;margin:16px auto 28px">Coming soon to iPhone. Leave us your email and we'll tell you the day it lands.</p>
+    <div class="cta reveal" style="--d:180ms"><a class="pill primary" href="mailto:support@moodroost.com?subject=Tell%20me%20when%20Mood%20Roost%20is%20out">Tell me when it's out</a></div>
+  </div>
+  <div class="perch" data-branch="c" data-size="150" data-size-m="92" aria-hidden="true" style="margin-top:50px">
+    <div class="bird" data-x=".1" data-xm="off"><div class="body"><img src="img/woodpecker-focused.webp" alt="" loading="lazy"></div></div>
+    <div class="bird" data-x=".24" data-xm=".14"><div class="body"><img src="img/hummingbird-grateful.webp" alt="" loading="lazy"></div></div>
+    <div class="bird" data-x=".38" data-xm=".38"><div class="body"><img src="img/owl-tired.webp" alt="" loading="lazy"></div></div>
+    <div class="bird flip" data-x=".62" data-xm=".62"><div class="body"><img src="img/cardinal-joyful.webp" alt="" loading="lazy"></div></div>
+    <div class="bird flip" data-x=".76" data-xm=".86"><div class="body"><img src="img/chickadee-silly.webp" alt="" loading="lazy"></div></div>
+    <div class="bird flip" data-x=".9" data-xm="off"><div class="body"><img src="img/robin-hopeful.webp" alt="" loading="lazy"></div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html" style="font-size:18px"><img src="img/icon.png" alt="" style="width:30px;height:30px;border-radius:8px">Mood Roost</a>
+    <nav><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="mailto:support@moodroost.com">support@moodroost.com</a></nav>
+    <p class="crisis">Mood Roost is not a crisis service. If you or someone you love needs help right now, call or text 988 in the US, or your local emergency number. &copy; 2026 Mood Roost.</p>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
