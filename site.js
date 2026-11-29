@@ -222,7 +222,9 @@ if (hero && !calm) {
   setTimeout(function tick() {
     const birds = $$('.bird', hero).filter((b) => b.style.display !== 'none');
     const [a, b, g] = pairs[n++ % pairs.length];
-    if (inView(hero) && document.visibilityState === 'visible') send(hero, birds[a % birds.length], birds[b % birds.length], g);
+    // on a narrow screen there are fewer birds, so make sure nobody ends up sending to themselves
+    const from = a % birds.length, to = b % birds.length === from ? (from + 1) % birds.length : b % birds.length;
+    if (birds.length > 1 && inView(hero) && document.visibilityState === 'visible') send(hero, birds[from], birds[to], g);
     setTimeout(tick, 3600);
   }, 2400);
 }
