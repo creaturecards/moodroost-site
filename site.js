@@ -85,18 +85,24 @@ function littleHearts(perch, x, y, n, k = 1) {
 }
 const PINK = ['#F7A1B5', '#FFD3DC', '#FF6F8E'], GOLD = ['#F6D27A', '#B9A6F0', '#FFE9A8'];
 // arc: a simple hop over. Each move returns where the icon is (relative to its start), its turn and its size at time t.
-const arc = (h) => (t, c) => { const e = ease(t); return [c.dx * e, c.dy * e - Math.min(h * c.k, c.top) * Math.sin(Math.PI * e)]; };
+// the lift grows with the distance flown, so a long flight is a real arc, never a flat line
+const lift = (h, c) => Math.min(Math.max(h * c.k, Math.abs(c.dx) * 0.34), c.top);
+const arc = (h) => (t, c) => { const e = ease(t); return [c.dx * e, c.dy * e - lift(h, c) * Math.sin(Math.PI * e)]; };
 const MOVES = {
   heart: { n: 3, ms: 1050, gap: 120, trail: PINK, path: (t, c) => arc(90 + c.i * 34)(t, c), size: (t) => 1 + 0.14 * Math.sin(t * Math.PI * 6), turn: (t, c) => Math.sin(t * Math.PI * 2) * 10, land: 'hearts' },
   kiss: { ms: 1250, trail: PINK, path: (t, c) => { const [x, y] = arc(110)(t, c); return [x + Math.sin(t * Math.PI * 5) * 12 * c.k, y]; }, size: (t) => 1 + 0.5 * Math.sin(t * Math.PI), turn: (t) => Math.sin(t * Math.PI * 5) * 12, land: 'hearts' },
   flower: { ms: 1500, trail: PINK, path: (t, c) => { const [x, y] = arc(150)(t, c); return [x + Math.sin(t * Math.PI * 3) * 16 * c.k, y]; }, size: (t) => 0.8 + 0.6 * Math.sin(t * Math.PI), turn: (t) => ease(t) * 360, land: 'bloom' },
   wave: { ms: 1100, trail: GOLD, path: arc(96), size: (t) => 1 + 0.25 * Math.sin(t * Math.PI), turn: (t) => Math.sin(t * Math.PI * 7) * 22, land: 'wave' },
   // winds up, then goes like it means it
-  highfive: { ms: 760, trail: GOLD, path: (t, c) => { const back = t < 0.28 ? -Math.sin((t / 0.28) * Math.PI) * 0.08 : 0, go = t < 0.28 ? 0 : Math.pow((t - 0.28) / 0.72, 2.6); return [c.dx * (go + back), c.dy * go - 26 * c.k * Math.sin(Math.PI * go)]; }, size: (t) => (t < 0.28 ? 1 + 0.25 * (t / 0.28) : 1.25 + 0.35 * ((t - 0.28) / 0.72)), turn: (t, c) => (t < 0.28 ? -20 * c.dir * (t / 0.28) : -20 * c.dir + 26 * c.dir * ((t - 0.28) / 0.72)), land: 'slap' },
+  highfive: { ms: 760, trail: GOLD, path: (t, c) => { const back = t < 0.28 ? -Math.sin((t / 0.28) * Math.PI) * 0.08 : 0, go = t < 0.28 ? 0 : Math.pow((t - 0.28) / 0.72, 2.6); return [c.dx * (go + back), c.dy * go - lift(60, c) * 0.55 * Math.sin(Math.PI * go)]; }, size: (t) => (t < 0.28 ? 1 + 0.25 * (t / 0.28) : 1.25 + 0.35 * ((t - 0.28) / 0.72)), turn: (t, c) => (t < 0.28 ? -20 * c.dir * (t / 0.28) : -20 * c.dir + 26 * c.dir * ((t - 0.28) / 0.72)), land: 'slap' },
   // tumbles over and bounces twice where it lands
-  luck: { ms: 1500, trail: ['#7BC96F', '#F6D27A', '#B9E4A6'], path: (t, c) => { const f = Math.min(1, t / 0.7), e = ease(f); const bounce = t > 0.7 ? -Math.abs(Math.sin(((t - 0.7) / 0.3) * Math.PI * 2)) * 26 * c.k * (1 - (t - 0.7) / 0.3) : 0; return [c.dx * e, c.dy * e - Math.min(120 * c.k, c.top) * Math.sin(Math.PI * e) + bounce]; }, size: () => 1.1, turn: (t) => Math.min(1, t / 0.7) * 720, land: 'sparks' },
+  luck: { ms: 1500, trail: ['#7BC96F', '#F6D27A', '#B9E4A6'], path: (t, c) => { const f = Math.min(1, t / 0.7), e = ease(f); const bounce = t > 0.7 ? -Math.abs(Math.sin(((t - 0.7) / 0.3) * Math.PI * 2)) * 26 * c.k * (1 - (t - 0.7) / 0.3) : 0; return [c.dx * e, c.dy * e - lift(120, c) * Math.sin(Math.PI * e) + bounce]; }, size: () => 1.1, turn: (t) => Math.min(1, t / 0.7) * 720, land: 'sparks' },
   // the sun comes up high and warm, then sets on the other bird
   morning: { ms: 1700, trail: ['#FFD86B', '#FFE9A8', '#F6B93B'], path: arc(230), size: (t) => 1 + 0.7 * Math.sin(t * Math.PI), turn: (t) => t * 200, glow: true, land: 'rays' },
+  fistbump: { ms: 820, trail: GOLD, path: (t, c) => { const e = Math.pow(t, 2.2); return [c.dx * e, c.dy * e - lift(70, c) * 0.6 * Math.sin(Math.PI * e)]; }, size: (t) => 1 + 0.35 * t, turn: (t, c) => -10 * c.dir * (1 - t), land: 'slap' },
+  stars: { ms: 1500, trail: ['#FFCB1F', '#FFE9A8', '#B9A6F0'], path: arc(170), size: (t) => 1 + 0.45 * Math.sin(t * Math.PI), turn: (t) => ease(t) * 220, land: 'rays' },
+  proud: { ms: 1400, trail: GOLD, path: arc(150), size: (t) => 1 + 0.3 * Math.sin(t * Math.PI), turn: (t) => ease(t) * 360, land: 'sparks' },
+  thanks: { ms: 1250, trail: ['#B9A6F0', '#D9CCF7', '#F1EDFC'], path: arc(130), size: (t) => 1 + 0.25 * Math.sin(t * Math.PI), turn: (t) => Math.sin(t * Math.PI * 3) * 8, land: 'sparks' },
   // the paper plane: takes off, loops the loop coming towards you, banks and glides in
   missyou: { ms: 2100, trail: ['#D9CCF7', '#B9A6F0', '#FFD3DC'], plane: true,
     path: (t, c) => {
@@ -217,7 +223,7 @@ const inView = (el) => { const r = el.getBoundingClientRect(); return r.bottom >
 // the hero: now and then somebody sends somebody something
 const hero = $('#hero-perch');
 if (hero && !calm) {
-  const pairs = [[0, 3, 'heart'], [4, 1, 'missyou'], [2, 0, 'highfive'], [3, 4, 'flower'], [1, 2, 'wave'], [0, 4, 'morning']];
+  const pairs = [[0, 3, 'heart'], [4, 1, 'missyou'], [2, 0, 'fistbump'], [3, 4, 'stars'], [1, 2, 'wave'], [0, 4, 'morning'], [4, 2, 'proud'], [1, 3, 'flower']];
   let n = 0;
   setTimeout(function tick() {
     const birds = $$('.bird', hero).filter((b) => b.style.display !== 'none');
@@ -232,7 +238,7 @@ if (hero && !calm) {
 // "Send a little hello": tap an icon and it flies
 const hello = $('#hello-perch');
 if (hello) {
-  const order = ['heart', 'missyou', 'highfive', 'flower', 'wave', 'luck', 'morning', 'kiss'];
+  const order = ['heart', 'missyou', 'fistbump', 'stars', 'wave', 'proud', 'morning', 'thanks', 'flower', 'highfive'];
   let touched = false, turn = 0, busy = false;
   const go = (g) => {
     const [a, b] = $$('.bird', hello), from = turn % 2 ? b : a, to = turn % 2 ? a : b, who = 'from ' + (turn % 2 ? 'Nana' : 'Sam');
@@ -250,6 +256,13 @@ if (scene) {
   const HATS = { santa: { 0: ['img/cardinal-santa.webp', 0.944], 2: ['img/bluejay-santa.webp', 0.913] }, party: { 1: ['img/owl-party.webp', 1.115] } };
   const PLAIN = ['img/cardinal-joyful.webp', 'img/owl-okay.webp', 'img/bluejay-joyful.webp'];
   const DAYS = {
+    balloons: ['Hot air balloons', 'Two balloons drift up behind the roost, slowly.'],
+    kites: ['Kites', 'A couple of kites ride the wind.'],
+    clouds: ['Clouds', 'Soft clouds cross the sky.'],
+    fireflies: ['Fireflies', 'A few fireflies wander about and glow.'],
+    seeds: ['Dandelion seeds', 'Dandelion seeds float past.'],
+    petals: ['Petals', 'Petals come down, a few at a time.'],
+    pines: ['Pines', 'A quiet row of pines along the bottom.'],
     christmas: ['Christmas', 'Twinkle lights across the top, and a few birds in Santa hats.'],
     valentines: ["Valentine's Day", 'Soft pink hearts float up behind everyone.'],
     birthday: ['A birthday', 'The birthday bird wears a party hat, so nobody forgets.'],
@@ -275,8 +288,16 @@ if (scene) {
       $('img', b).src = hat ? hat[0] : PLAIN[i]; b.dataset.tall = hat ? hat[1] : 1;
     });
     layout(perch);
-    if (day === 'valentines') drift('img/fx-heart.webp', 12, -1, [60, 150], [0.45, 0.75]);
-    if (day === 'snow') drift('img/fx-snow.webp', 34, 1, [14, 40], [0.45, 0.9], true);
+    if (day === 'valentines') drift('img/fx-heart.webp', 8, -1, [50, 120], [0.34, 0.5]);
+    // the weekly surprises: fewer, paler and slower than a holiday
+    if (day === 'balloons') [['lilac', 10, 150, 52000, -20000], ['mustard', 74, 118, 64000, -41000]].forEach(([c, x, sz, dur, wait]) => { const d = el(fx, '', { position: 'absolute', left: x + '%', top: '100%', width: sz + 'px', opacity: 0.55 }); pic(el(d, 'sway', { animationDuration: '7s' }), `img/fx-balloon-${c}.webp`, '', { width: '100%' }); d.animate([{ transform: 'translateY(0)' }, { transform: `translateY(-${fx.clientHeight + sz * 1.3}px)` }], { duration: calm ? 1 : dur, delay: wait, iterations: Infinity }); });
+    if (day === 'kites') [['blue', 7, 10, 104, 6], ['mustard', 84, 4, 88, 8]].forEach(([c, x, y, sz, dur]) => { const d = el(fx, 'hang', { left: x + '%', top: y + '%', width: sz + 'px', opacity: 0.6, animationDuration: dur * 2 + 's' }); pic(el(d, 'sway', { animationDuration: dur + 's' }), `img/fx-kite-${c}.webp`, '', { width: '100%' }); });
+    if (day === 'clouds') [['a', 4, 170, 70, -14], ['b', 30, 130, 90, -52], ['a', 52, 110, 110, -84]].forEach(([c, y, sz, dur, wait]) => pic(fx, `img/fx-cloud-${c}.webp`, 'glide', { top: y + '%', width: sz + 'px', animationDuration: dur + 's', animationDelay: wait + 's', opacity: 0.5 }));
+    if (day === 'seeds') for (let i = 0; i < 11; i++) { const s = 26 + R() * 22, dur = 26 + R() * 22; const d = el(fx, 'glide', { top: 6 + R() * 70 + '%', width: s + 'px', animationDuration: dur + 's', animationDelay: -R() * dur + 's', opacity: 0.8 }); pic(el(d, 'sway', { animationDuration: 3 + R() * 3 + 's' }), 'img/fx-seed.webp', '', { width: '100%' }); }
+    if (day === 'petals') { drift('img/fx-petal-a.webp', 7, 1, [20, 34], [0.4, 0.65], true); drift('img/fx-petal-b.webp', 6, 1, [18, 30], [0.4, 0.6], true); }
+    if (day === 'fireflies') for (let i = 0; i < 10; i++) { const s = 34 + R() * 26; const d = el(fx, 'firefly', { left: 6 + R() * 86 + '%', top: 8 + R() * 70 + '%', width: s + 'px', animationDuration: 9 + R() * 8 + 's', animationDelay: -R() * 9 + 's' }); pic(d, 'img/fx-glow.webp', 'flicker', { width: '100%', animationDuration: 2.4 + R() * 2.2 + 's', animationDelay: -R() * 3 + 's' }); }
+    if (day === 'pines') el(fx, '', { position: 'absolute', left: 0, right: 0, bottom: 0, height: '78%', opacity: 0.3, background: 'url(img/fx-pines.webp) repeat-x center bottom / auto 100%' });
+    if (day === 'snow') drift('img/fx-snow.webp', 24, 1, [14, 36], [0.4, 0.75], true);
     if (day === 'thanksgiving') drift('img/fx-leaf.webp', 12, 1, [28, 54], [0.55, 0.75], true);
     if (day === 'newyear') drift(null, 60, 1, [7, 13], [0.7, 0.85], false, ['#B9A6F0', '#E0A526', '#D9CCF7', '#EDC96E']);
     if (day === 'july4') [[14, 26, 190], [70, 18, 220], [44, 58, 160], [8, 66, 150], [88, 56, 170], [50, 22, 130]].forEach(([x, y, s], i) => pic(fx, 'img/fx-firework.webp', 'bloom', { left: `calc(${x}% - ${s / 2}px)`, top: `calc(${y}% - ${s / 2}px)`, width: s + 'px', animationDelay: i * 0.9 + 's' }));
@@ -291,7 +312,7 @@ if (scene) {
   };
   let touched = false, k = 0; const chips = $$('.daychip', scene);
   chips.forEach((c) => c.addEventListener('click', () => { touched = true; show(c.dataset.day); }));
-  show('valentines'); addEventListener('resize', () => show($('.daychip[aria-pressed=true]', scene).dataset.day));
+  show('balloons'); addEventListener('resize', () => show($('.daychip[aria-pressed=true]', scene).dataset.day));
   if (!calm) setInterval(() => { if (!touched && inView(scene)) { k = (k + 1) % chips.length; show(chips[k].dataset.day); } }, 5200);
 }
 

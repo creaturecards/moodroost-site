@@ -116,6 +116,18 @@ section{padding:clamp(70px,10vw,130px) 0}
 .bloom{position:absolute;opacity:0;animation:bloom 5.4s ease-out infinite}
 @keyframes bloom{0%{opacity:0;transform:scale(.15)}12%{opacity:.8}45%{opacity:.6;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.08)}}
 .glow{position:absolute;border-radius:50%;animation:twinkle 1.6s ease-in-out infinite alternate}
+.glide{position:absolute;left:0;animation:glide linear infinite}
+@keyframes glide{from{left:-22%}to{left:108%}}
+.hang{position:absolute;animation:hang ease-in-out infinite alternate}
+@keyframes hang{from{transform:translate(-10px,8px)}to{transform:translate(16px,-12px)}}
+.firefly{position:absolute;animation:wander ease-in-out infinite alternate}
+@keyframes wander{0%{transform:translate(0,0)}33%{transform:translate(38px,-22px)}66%{transform:translate(-18px,-44px)}100%{transform:translate(26px,12px)}}
+.flicker{animation:flicker ease-in-out infinite alternate}
+@keyframes flicker{from{opacity:.12;transform:scale(.7)}to{opacity:.9;transform:scale(1)}}
+.chiprow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.chiprow + .chiprow{margin-top:12px}
+.chiprow small{font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-right:4px}
+.daychips{display:block}
 
 /* say hi */
 .hello{background:linear-gradient(180deg,#fff 0,var(--lilac-pale) 18%,var(--lilac-pale) 82%,#fff 100%)}
