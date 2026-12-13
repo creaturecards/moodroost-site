@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Mood Roost</title>
+<meta name="description" content="Get the Mood Roost app for iPhone or Android.">
+<meta property="og:title" content="Get Mood Roost">
+<meta property="og:description" content="A daily check-in for your family. Free on iPhone and Android.">
+<meta property="og:image" content="https://moodroost.com/img/share.jpg">
+<meta property="og:url" content="https://moodroost.com/get">
+<meta property="og:type" content="website">
+<script>
+// The link inside every invite text. Phones go straight to their own store; anything else sees both buttons.
+(function () {
+  var ua = navigator.userAgent || '';
+  var APPLE = 'https://apps.apple.com/app/mood-roost/id6840239822';
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.moodroost.app';
+  if (/Android/i.test(ua)) location.replace(PLAY);
+  else if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) location.replace(APPLE);
+})();
+</script>
+<link rel="icon" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+  .get { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px 24px; gap: 14px; }
+  .get img { width: 96px; height: 96px; border-radius: 22px; }
+  .get h1 { margin: 10px 0 0; font-size: 34px; }
+  .get p { margin: 0 0 12px; font-size: 18px; max-width: 420px; }
+  .get .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+</style>
+</head>
+<body>
+<main class="get">
+  <img src="/img/icon.png" alt="">
+  <h1>Get Mood Roost</h1>
+  <p>Pick your phone, then tap "I have an invite" and enter your family's code.</p>
+  <div class="cta">
+    <a class="pill primary" href="https://apps.apple.com/app/mood-roost/id6840239822">Download on the App Store</a>
+    <a class="pill primary" href="https://play.google.com/store/apps/details?id=com.moodroost.app">Get it on Google Play</a>
+  </div>
+</main>
+</body>
+</html>
