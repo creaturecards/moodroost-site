@@ -329,3 +329,6 @@ if (stage) {
   if (!calm) setInterval(() => { if (!touched && inView(stage)) { k = (k + 1) % chips.length; pick(chips[k].dataset.m, chips[k].textContent); } }, 2200);
 }
 
+
+// The small 'Get the app' button in the header goes to Google Play on an Android phone, the App Store everywhere else.
+(function(){var b=document.getElementById('get-app');if(b&&/Android/i.test(navigator.userAgent))b.href='https://play.google.com/store/apps/details?id=com.moodroost.app';})();
