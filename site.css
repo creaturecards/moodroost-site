@@ -50,6 +50,8 @@ p{margin:0}
 .bird.flip .body{transform:scaleX(-1)}
 .bird.flip .body img{animation:none}
 .bird img{max-width:none}
+.bird .tag:has(small){border-radius:16px;padding:5px 14px 6px}
+.bird .tag small{display:block;font-weight:500;font-size:13px;color:var(--soft);text-align:center;margin-top:1px}
 .bird .tag{position:absolute;top:100%;margin-top:var(--tag,18px);background:var(--card);border-radius:999px;padding:3px 12px;font-weight:600;font-size:14px;white-space:nowrap}
 .bird.hop .body{animation:hop .7s cubic-bezier(.3,.7,.3,1)}
 @keyframes land{0%{opacity:0;transform:translateY(-70px) scale(.92)}60%{opacity:1;transform:translateY(0) scale(1.03,.95)}80%{transform:translateY(0) scale(.99,1.02)}100%{opacity:1;transform:none}}
